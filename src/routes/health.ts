@@ -10,7 +10,7 @@ export async function registerHealthRoute(app: FastifyInstance): Promise<void> {
     },
     async () => ({
       ok: true,
-      version: process.env.GIT_SHA || "dev",
+      version: process.env.GIT_SHA || process.env.RAILWAY_GIT_COMMIT_SHA || "dev",
     }),
   );
 }

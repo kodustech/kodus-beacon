@@ -32,7 +32,6 @@ export function validHeartbeat(overrides: DeepPartial<HeartbeatPayload> = {}): H
     sent_at: "2026-05-01T12:00:00.000Z",
     kodus: {
       version: "0.4.15",
-      edition: "community",
       deployment: "docker-compose",
       uptime_hours: 24,
     },
@@ -54,8 +53,6 @@ export function validHeartbeat(overrides: DeepPartial<HeartbeatPayload> = {}): H
       suggestions_applied: 67,
     },
     config: {
-      providers_in_use: ["openai", "anthropic"],
-      byok_configured: true,
       kody_rules_enabled: true,
       agent_review_repos_pct: 80,
       integrations: ["github", "slack"],

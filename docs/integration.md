@@ -44,7 +44,6 @@ client-side validation.
   "sent_at": "2026-05-01T12:00:00.000Z",                      // ISO-8601 UTC, must end in Z
   "kodus": {
     "version": "0.4.15",                                      // semver
-    "edition": "community",                                   // "community" | "enterprise"
     "deployment": "docker-compose",                           // "docker" | "docker-compose" | "k8s" | "bare" | "unknown"
     "uptime_hours": 24                                        // integer, ≥ 0
   },
@@ -66,8 +65,6 @@ client-side validation.
     "suggestions_applied": 67
   },
   "config": {
-    "providers_in_use": ["openai", "anthropic"],              // ≤ 32 strings, each ≤ 64 chars
-    "byok_configured": true,
     "kody_rules_enabled": true,
     "agent_review_repos_pct": 80,                             // 0..100
     "integrations": ["github", "slack"]                       // ≤ 32 strings, each ≤ 64 chars
@@ -156,10 +153,10 @@ type HeartbeatPayload = {
   schema_version: 1;
   instance_id: string;
   sent_at: string;
-  kodus: { version: string; edition: "community" | "enterprise"; deployment: string; uptime_hours: number };
+  kodus: { version: string; deployment: string; uptime_hours: number };
   runtime: { node_version: string; os: "linux" | "darwin" | "windows"; arch: string; cpu_count: number; db_type: string; db_version: string };
   usage_7d: { active_users: number; organizations: number; teams: number; repos_connected: number; prs_reviewed: number; suggestions_generated: number; suggestions_applied: number };
-  config: { providers_in_use: string[]; byok_configured: boolean; kody_rules_enabled: boolean; agent_review_repos_pct: number; integrations: string[] };
+  config: { kody_rules_enabled: boolean; agent_review_repos_pct: number; integrations: string[] };
 };
 
 async function sendHeartbeat(payload: HeartbeatPayload, version: string): Promise<void> {

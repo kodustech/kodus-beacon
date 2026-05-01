@@ -18,7 +18,6 @@ async function main(): Promise<void> {
     sent_at: new Date().toISOString(),
     kodus: {
       version: "0.4.15",
-      edition: "community",
       deployment: "docker-compose",
       uptime_hours: 12,
     },
@@ -40,8 +39,6 @@ async function main(): Promise<void> {
       suggestions_applied: 17,
     },
     config: {
-      providers_in_use: ["openai", "anthropic"],
-      byok_configured: true,
       kody_rules_enabled: true,
       agent_review_repos_pct: 75,
       integrations: ["github", "slack"],

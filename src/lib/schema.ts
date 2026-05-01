@@ -21,7 +21,6 @@ export const HeartbeatPayloadSchema = z
     kodus: z
       .object({
         version: z.string().regex(semverRegex, "version must be semver"),
-        edition: z.enum(["community", "enterprise"]),
         deployment: z.enum(["docker", "docker-compose", "k8s", "bare", "unknown"]),
         uptime_hours: nonNegativeInteger,
       })
@@ -49,8 +48,6 @@ export const HeartbeatPayloadSchema = z
       .strict(),
     config: z
       .object({
-        providers_in_use: boundedStringArray,
-        byok_configured: z.boolean(),
         kody_rules_enabled: z.boolean(),
         agent_review_repos_pct: z.number().min(0).max(100),
         integrations: boundedStringArray,

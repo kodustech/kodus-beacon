@@ -60,16 +60,15 @@ FROM telemetry_heartbeats
 WHERE day >= current_date - interval '7 days';
 ```
 
-BYOK provider distribution:
+Integration distribution across active fleet (last 30 days):
 
 ```sql
-SELECT provider, COUNT(DISTINCT instance_id) AS instances
+SELECT integration, COUNT(DISTINCT instance_id) AS instances
 FROM telemetry_heartbeats
-CROSS JOIN LATERAL jsonb_array_elements_text(payload->'config'->'providers_in_use') AS provider
-WHERE payload->'config'->>'byok_configured' = 'true'
-  AND day >= current_date - interval '30 days'
-GROUP BY provider
-ORDER BY instances DESC, provider;
+CROSS JOIN LATERAL jsonb_array_elements_text(payload->'config'->'integrations') AS integration
+WHERE day >= current_date - interval '30 days'
+GROUP BY integration
+ORDER BY instances DESC, integration;
 ```
 
 New instances per week, last 12 weeks:

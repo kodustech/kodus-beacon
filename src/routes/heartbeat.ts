@@ -62,11 +62,11 @@ export async function persistHeartbeat(
     await client.query(
       `
         INSERT INTO telemetry_instances
-          (instance_id, last_version, last_edition, last_deployment, total_heartbeats)
-        VALUES ($1, $2, $3, $4, 0)
+          (instance_id, last_version, last_deployment, total_heartbeats)
+        VALUES ($1, $2, $3, 0)
         ON CONFLICT (instance_id) DO NOTHING
       `,
-      [payload.instance_id, payload.kodus.version, payload.kodus.edition, payload.kodus.deployment],
+      [payload.instance_id, payload.kodus.version, payload.kodus.deployment],
     );
 
     const updated = await client.query(
@@ -116,15 +116,13 @@ export async function persistHeartbeat(
         UPDATE telemetry_instances
         SET last_seen_at = now(),
             last_version = $2,
-            last_edition = $3,
-            last_deployment = $4,
-            total_heartbeats = total_heartbeats + $5
+            last_deployment = $3,
+            total_heartbeats = total_heartbeats + $4
         WHERE instance_id = $1
       `,
       [
         payload.instance_id,
         payload.kodus.version,
-        payload.kodus.edition,
         payload.kodus.deployment,
         isNewDay ? 1 : 0,
       ],

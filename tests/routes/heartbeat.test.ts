@@ -180,7 +180,6 @@ describe("persistHeartbeat", () => {
         first_seen_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
         last_seen_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
         last_version      TEXT NOT NULL,
-        last_edition      TEXT NOT NULL,
         last_deployment   TEXT NOT NULL,
         total_heartbeats  INTEGER NOT NULL DEFAULT 0
       );

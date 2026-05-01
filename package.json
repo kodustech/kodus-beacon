@@ -25,7 +25,7 @@
   "dependencies": {
     "@fastify/rate-limit": "^9.1.0",
     "@fastify/sensible": "^5.6.0",
-    "dotenv": "^16.4.7",
+    "dotenv": "^17.4.2",
     "fastify": "^4.29.0",
     "node-pg-migrate": "^7.9.0",
     "pg": "^8.13.1",

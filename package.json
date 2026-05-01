@@ -1,0 +1,44 @@
+{
+  "name": "kodus-beacon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Anonymous telemetry heartbeat receiver for self-hosted Kodus instances.",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": "20.x",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/server.ts",
+    "dev:db:reset": "tsx scripts/migrate.ts reset",
+    "format": "biome format --write .",
+    "lint": "biome check .",
+    "migrate": "tsx scripts/migrate.ts up",
+    "send-test-heartbeat": "tsx scripts/send-test-heartbeat.ts",
+    "start": "node dist/server.js",
+    "test": "vitest run --coverage",
+    "test:integration": "vitest run tests/integration/**/*.test.ts --passWithNoTests",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^9.1.0",
+    "@fastify/sensible": "^5.6.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^4.29.0",
+    "node-pg-migrate": "^7.9.0",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^20.17.10",
+    "@types/pg": "^8.11.10",
+    "@vitest/coverage-v8": "^2.1.8",
+    "pg-mem": "^3.0.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

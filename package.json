@@ -20,7 +20,8 @@
     "start": "node dist/server.js",
     "test": "vitest run --coverage",
     "test:integration": "vitest run tests/integration/**/*.test.ts --passWithNoTests",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "fleet:report": "tsx scripts/fleet-report.ts"
   },
   "dependencies": {
     "@fastify/rate-limit": "^9.1.0",
